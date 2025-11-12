@@ -1,0 +1,57 @@
+# Telegram Bot Configuration
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
+
+# AI Model Configuration
+# Options: "transformers" (local models) or "ollama" (if you have Ollama running)
+AI_BACKEND=transformers
+
+# For transformers backend
+TEXT_MODEL=facebook/opt-350m
+# Alternative options: microsoft/DialoGPT-medium, gpt2, etc.
+
+# For Ollama backend (if AI_BACKEND=ollama)
+OLLAMA_URL=http://localhost:11434
+OLLAMA_MODEL=llama2
+
+# Image Model Configuration
+IMAGE_MODEL=stabilityai/stable-diffusion-2-1
+# Alternative: runwayml/stable-diffusion-v1-5
+
+# Device Configuration
+DEVICE=cuda
+# Options: cuda, cpu, mps (for Mac M1/M2)
+
+# Model Cache Directory
+CACHE_DIR=./models_cache
+
+# Load Management (Optional)
+MAX_CONCURRENT_TEXT=5
+MAX_CONCURRENT_IMAGE=2
+MAX_QUEUE_SIZE=10
+ENABLE_RATE_LIMITING=true
+
+# MongoDB Configuration
+MONGODB_URI=mongodb://localhost:27017/
+# For MongoDB Atlas: mongodb+srv://username:password@cluster.mongodb.net/
+MONGODB_DATABASE=telegram_ai_bot
+ENABLE_DATABASE=true
+
+# Admin Configuration
+# Add your Telegram user ID(s) - comma separated for multiple admins
+# To get your ID, send /start to @userinfobot on Telegram
+ADMIN_USER_IDS=123456789,987654321
+
+# Telegram Logging (Optional)
+# Send logs to a Telegram channel for remote monitoring
+# Get channel ID: Create channel, add bot as admin, forward message to @getidsbot
+ENABLE_TELEGRAM_LOGGING=false
+LOG_CHANNEL_ID=-1001234567890
+LOG_LEVEL=WARNING
+# Levels: DEBUG, INFO, WARNING, ERROR, CRITICAL
+
+# Voice Configuration
+ENABLE_VOICE=true
+WHISPER_MODEL=base
+# Models: tiny (~1GB VRAM), base (~1.5GB), small (~2GB), medium (~5GB), large (~10GB)
+# Recommended: base for best balance of speed/quality
+
